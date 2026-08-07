@@ -33,7 +33,7 @@ def cursor_api_key() -> str:
 USER_AGENT = "pcos-trends-agent/0.2 (weekly digest; educational)"
 
 # Subreddits to scan via public JSON / PullPush fallback.
-SUBREDDITS = ["PCOS", "PCOD", "TTC_PCOS"]
+SUBREDDITS = ["PCOS", "PCOD", "TTC_PCOS", "PcosIndia", "PCOSloseit"]
 
 # How many top posts to pull per subreddit.
 POSTS_PER_SUB = 40

@@ -42,7 +42,7 @@ def render(digest: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCOS / PCOD — Trending This Week</title>
+<title>PCOS / PCOD / PMOS — Trending This Week</title>
 <style>
   :root {{ color-scheme: light dark; }}
   body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 760px;
@@ -63,7 +63,7 @@ def render(digest: dict) -> str:
 </style>
 </head>
 <body>
-  <h1>PCOS / PCOD — Trending This Week</h1>
+  <h1>PCOS / PCOD / PMOS — Trending This Week</h1>
   <div class="generated">Updated {generated}</div>
 
   <h2>Trending topics</h2>
@@ -73,7 +73,7 @@ def render(digest: dict) -> str:
   <ul>{questions_html}</ul>
 
   <footer>
-    Sourced from public Reddit PCOS/PCOD communities and Google News, summarized
+    Sourced from public Reddit PCOS/PCOD/PMOS communities and Google News, summarized
     by AI. <strong>This is not medical advice.</strong> Community discussion is
     not a substitute for a qualified healthcare professional.
   </footer>
