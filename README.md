@@ -1,6 +1,6 @@
-# PCOS / PCOD Trends Agent
+# PCOS / PCOD / PMOS Trends Agent
 
-An AI agent that scans public PCOS/PCOD community discussion and news, uses a
+An AI agent that scans public PCOS/PCOD/PMOS community discussion and news, uses a
 Cursor agent to cluster the week's top items into trending topics and extract the
 questions people are asking, and publishes a static webpage.
 
@@ -9,14 +9,15 @@ questions people are asking, and publishes a static webpage.
 
 ## About
 
-PCOS (Polycystic Ovary Syndrome) / PCOD communities are large, active, and full
-of lived-experience discussion — but that signal is scattered across hundreds of
-posts a week and hard to keep up with. This project distills it into a single,
-glanceable weekly page.
+PCOS (Polycystic Ovary Syndrome) / PCOD / PMOS (Polyendocrine Metabolic Ovarian
+Syndrome) communities are large, active, and full of lived-experience
+discussion — but that signal is scattered across hundreds of posts a week and
+hard to keep up with. This project distills it into a single, glanceable weekly
+page.
 
 **What it does**
 
-- **Listens** to recent PCOS/PCOD subreddit posts (via Arctic Shift archive +
+- **Listens** to recent PCOS/PCOD/PMOS subreddit posts (via Arctic Shift archive +
   Reddit RSS fallbacks) plus Google News RSS — no Reddit API keys required.
   Read-only; it never posts, comments, or votes.
 - **Understands** them with a Cursor agent, grouping semantically similar items
@@ -25,7 +26,7 @@ glanceable weekly page.
 - **Publishes** the result as a clean, self-contained static webpage that can be
   opened locally or auto-deployed daily to GitHub Pages.
 
-**Who it's for** — anyone wanting a fast weekly pulse on what the PCOS/PCOD
+**Who it's for** — anyone wanting a fast weekly pulse on what the PCOS/PCOD/PMOS
 community is discussing: people managing the condition, support-community
 moderators, or health content creators looking for real questions to address.
 
