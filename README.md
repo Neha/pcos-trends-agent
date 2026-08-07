@@ -7,6 +7,10 @@ questions people are asking, and publishes a static webpage.
 > ⚠️ **Not medical advice.** This tool summarizes public community discussion.
 > It is not a substitute for a qualified healthcare professional.
 
+**Live digest (GitHub Pages):** https://neha.github.io/pcos-trends-agent/
+
+![Weekly digest webpage](docs/screenshot.png)
+
 ## About
 
 PCOS (Polycystic Ovary Syndrome) / PCOD / PMOS (Polyendocrine Metabolic Ovarian
@@ -121,6 +125,10 @@ Cursor usage). Fetching and static hosting are free at this scale.
 `.github/workflows/daily.yml` runs the pipeline daily and deploys `index.html`
 to GitHub Pages.
 
+After a successful deploy, the digest is published at:
+
+**https://neha.github.io/pcos-trends-agent/**
+
 1. Push this repo to GitHub.
 2. Add `CURSOR_API_KEY` under **Settings → Secrets and variables → Actions**.
 3. Enable Pages under **Settings → Pages → Source: GitHub Actions**.
@@ -129,6 +137,24 @@ To run locally on a schedule instead, use cron:
 ```bash
 0 8 * * * cd /path/to/pcos-trends-agent && python run.py
 ```
+
+## Contributing
+
+Contributions are welcome. A good path:
+
+1. Fork the repo and create a branch from `main`.
+2. Make a focused change (config, fetch sources, prompt, or docs).
+3. Test locally with `python run.py` (or the relevant single step).
+4. Open a pull request describing what changed and why.
+
+Please keep the medical disclaimer intact, do not commit secrets (`.env`), and
+avoid committing generated intermediates (`raw_posts.json`, `digest.json`)
+unless there is a clear reason. For larger ideas (new sources, digest schema
+changes), open an issue first so we can align on approach.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## Files
 
@@ -140,3 +166,5 @@ To run locally on a schedule instead, use cron:
 | `analyze.py` | Step 2: Cursor agent clustering + summarization |
 | `render.py` | Step 3: build the HTML page |
 | `run.py` | Runs all three steps |
+| `LICENSE` | MIT license |
+| `docs/screenshot.png` | README screenshot of the digest page |
