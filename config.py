@@ -52,4 +52,12 @@ CURSOR_MODEL = "composer-2.5"
 # File paths (kept in the project root).
 RAW_POSTS_FILE = "raw_posts.json"
 DIGEST_FILE = "digest.json"
+PREVIOUS_DIGEST_FILE = "previous_digest.json"
+TIMELINE_FILE = "timeline.json"
+ARCHIVE_DIR = "archives"
 OUTPUT_HTML = "index.html"
+
+# Published site base — used to pull previous digest / timeline / archives in CI.
+PAGES_BASE_URL = "https://neha.github.io/pcos-trends-agent"
+PREVIOUS_DIGEST_URL = f"{PAGES_BASE_URL}/previous_digest.json"
+TIMELINE_URL = f"{PAGES_BASE_URL}/timeline.json"

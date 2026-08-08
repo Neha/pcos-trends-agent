@@ -28,7 +28,7 @@ page.
   into 5–7 trending topics and pulling out the 8–10 questions people are
   actually asking — in warm, plain language, never as medical advice.
 - **Publishes** the result as a clean, self-contained static webpage that can be
-  opened locally or auto-deployed daily to GitHub Pages.
+  opened locally or auto-deployed weekly (Mondays) to GitHub Pages.
 
 **Who it's for** — anyone wanting a fast weekly pulse on what the PCOS/PCOD/PMOS
 community is discussing: people managing the condition, support-community
@@ -44,10 +44,14 @@ not-medical-advice disclaimer).
 ```
 fetch.py   →  raw_posts.json   (Arctic Shift / Reddit RSS + Google News RSS)
 analyze.py →  digest.json      (Cursor agent clusters + summarizes)
-render.py  →  index.html       (static page, no LLM, free)
+render.py  →  index.html       (static page, no LLM, free;
+                                compares vs previous_digest.json)
 ```
 
-`run.py` runs all three in order.
+`run.py` runs all three in order. The page includes a brief **Since last publish**
+section (new / continued / dropped topics, post coverage, question counts) and a
+right-hand **Timeline** of past publish dates. Each publish is also saved under
+`archives/YYYY-MM-DD.html` so readers can move between weeks.
 
 ## Setup
 
@@ -102,6 +106,9 @@ python render.py    # → index.html       (build the static page, no LLM)
 |---|---|---|
 | `raw_posts.json` | No (gitignored) | Intermediate — raw posts + news |
 | `digest.json` | No (gitignored) | Intermediate — Cursor agent's structured summary |
+| `previous_digest.json` | No (gitignored; also published to Pages) | Last digest, used for the “Since last publish” comparison |
+| `timeline.json` | No (gitignored; also published to Pages) | Ordered list of publish dates for the right-hand timeline |
+| `archives/` | No (gitignored; also published to Pages) | Dated HTML snapshots linked from the timeline |
 | `index.html` | Optional | The final page — the only file meant to be published |
 
 `raw_posts.json` and `digest.json` are regenerated on every run and stay local.
@@ -117,13 +124,13 @@ the time window, news query, and which Cursor model to use (default
 
 ## Cost
 
-The only paid step is the one daily Cursor agent call (billed against your
+The only paid step is the one weekly Cursor agent call (billed against your
 Cursor usage). Fetching and static hosting are free at this scale.
 
-## Automated daily runs (GitHub Actions + Pages)
+## Automated weekly runs (GitHub Actions + Pages)
 
-`.github/workflows/daily.yml` runs the pipeline daily and deploys `index.html`
-to GitHub Pages.
+`.github/workflows/daily.yml` runs the pipeline every Monday at 08:00 UTC and
+deploys `index.html` to GitHub Pages.
 
 After a successful deploy, the digest is published at:
 
@@ -133,9 +140,9 @@ After a successful deploy, the digest is published at:
 2. Add `CURSOR_API_KEY` under **Settings → Secrets and variables → Actions**.
 3. Enable Pages under **Settings → Pages → Source: GitHub Actions**.
 
-To run locally on a schedule instead, use cron:
+To run locally on a schedule instead, use cron (Mondays at 08:00):
 ```bash
-0 8 * * * cd /path/to/pcos-trends-agent && python run.py
+0 8 * * 1 cd /path/to/pcos-trends-agent && python run.py
 ```
 
 ## Contributing

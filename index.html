@@ -4,82 +4,392 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCOS / PCOD / PMOS — Trending This Week</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2185b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='system-ui,sans-serif' font-weight='700' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a61b4a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='Georgia,serif' font-weight='700' fill='white'%3EP%3C/text%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px;
-         margin: 2rem auto; padding: 0 1rem; line-height: 1.55; }
-  h1 { margin-bottom: .25rem; }
-  .generated { color: #888; font-size: .9rem; margin-bottom: 2rem; }
-  h2 { margin-top: 2.5rem; }
-  .card { border: 1px solid #8883; border-radius: 12px; padding: 1rem 1.25rem;
-          margin: .85rem 0; }
-  .card h3 { margin: 0 0 .4rem; }
-  .card p { margin: 0 0 .6rem; }
-  .meta { font-size: .85rem; color: #888; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .5rem 0; }
-  a { color: #c2185b; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8883;
-           color: #888; font-size: .85rem; }
+  :root {
+    --ink: #2a1f24;
+    --muted: #6d5a63;
+    --accent: #a61b4a;
+    --accent-soft: #f3d5e0;
+    --sage: #d7e6df;
+    --panel: rgba(255, 248, 250, 0.78);
+    --line: rgba(42, 31, 36, 0.12);
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Figtree", "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    background:
+      radial-gradient(900px 480px at 8% -10%, #f7c9d8 0%, transparent 55%),
+      radial-gradient(700px 420px at 100% 0%, #cfe5dc 0%, transparent 50%),
+      radial-gradient(600px 380px at 70% 100%, #f8e2c8 0%, transparent 45%),
+      linear-gradient(165deg, #fff7f9 0%, #f4f8f6 48%, #fff5f2 100%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+
+  .page {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 2.25rem 1.15rem 3.5rem;
+  }
+
+  .intro { max-width: 760px; animation: rise .7s ease both; }
+  .brand {
+    margin: 0 0 .35rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .headline {
+    margin: 0 0 .65rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .generated {
+    color: var(--muted);
+    font-size: .92rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .changes {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, var(--panel), rgba(215, 230, 223, 0.55));
+    backdrop-filter: blur(8px);
+    animation: rise .75s ease .08s both;
+  }
+  .changes strong {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+  .changes p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 780px) 210px;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 2.75rem;
+  }
+  .content { min-width: 0; animation: rise .8s ease .12s both; }
+
+  h2 {
+    margin: 2.6rem 0 .9rem;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .content > h2:first-child { margin-top: 0; }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.1rem;
+    row-gap: 5.25rem;
+    margin: .85rem 0 0;
+  }
+
+  .card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.15rem 1.2rem 1.2rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    transition: transform .22s ease, border-color .22s ease, background .22s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(166, 27, 74, 0.28);
+    background: rgba(255, 252, 253, 0.92);
+  }
+  .card h3 {
+    margin: 0 0 .45rem;
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .card p {
+    margin: 0 0 .85rem;
+    flex: 1;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .55rem;
+    font-size: .82rem;
+    color: var(--muted);
+    margin-top: auto;
+  }
+  .post-count {
+    margin-right: .1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .source-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .22rem .55rem .22rem .28rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.7);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 600;
+    transition: border-color .18s ease, color .18s ease, background .18s ease;
+  }
+  .source-chip:hover {
+    border-color: rgba(166, 27, 74, 0.35);
+    color: var(--accent);
+    background: #fff;
+  }
+  .source-icon { width: 1rem; height: 1rem; flex: 0 0 auto; display: block; }
+
+  .questions { list-style: none; padding: 0; margin: .4rem 0 0; }
+  .questions li {
+    margin: 0 0 .65rem;
+    padding: .85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(215,230,223,0.35));
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .questions li:hover {
+    border-color: rgba(166, 27, 74, 0.22);
+    transform: translateX(3px);
+  }
+  .questions a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .questions a:hover { color: var(--accent); }
+
+  a { color: var(--accent); }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  .timeline { position: sticky; top: 1.5rem; animation: rise .8s ease .18s both; }
+  .timeline h2 {
+    margin: 0 0 .9rem;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+  }
+  .timeline ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.9rem;
+    border-left: 2px solid rgba(166, 27, 74, 0.28);
+  }
+  .timeline li { margin: 0 0 1.15rem; position: relative; }
+  .timeline a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: .55rem;
+    row-gap: .1rem;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: .92rem;
+  }
+  .timeline .dot {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--accent);
+    margin-left: calc(-0.9rem - 0.42rem);
+    grid-row: 1 / span 2;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .timeline .label { font-weight: 600; }
+  .timeline .badge {
+    grid-column: 2;
+    font-size: .7rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .timeline li.active .dot {
+    background: var(--accent);
+    transform: scale(1.15);
+  }
+  .timeline li.active .label { color: var(--accent); }
+  .timeline a:hover .label { color: var(--accent); }
+  .timeline a:hover .dot { transform: scale(1.1); }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .topics { grid-template-columns: 1fr; row-gap: 1.5rem; }
+    .timeline { position: static; order: -1; margin-bottom: .25rem; }
+    .timeline h2 { font-size: 1.35rem; }
+    .timeline ol {
+      display: flex;
+      gap: 1rem;
+      border-left: none;
+      border-bottom: 2px solid rgba(166, 27, 74, 0.28);
+      padding: 0 0 .9rem;
+      overflow-x: auto;
+    }
+    .timeline li { margin: 0; flex: 0 0 auto; }
+    .timeline a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 5.5rem;
+    }
+    .timeline .dot { margin-left: 0; margin-bottom: .35rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
-  <h1>PCOS / PCOD / PMOS — Trending This Week</h1>
-  <div class="generated">Updated August 07, 2026</div>
+  <div class="page">
+    <header class="intro">
+      <p class="brand">PCOS / PCOD / PMOS</p>
+      <h1 class="headline">Trending this week</h1>
+      <div class="generated">Updated Aug 08, 2026</div>
 
-  <h2>Trending topics</h2>
-  <div class="card">
+      <section class="changes" aria-label="Changes since last publish">
+        <strong>Since last publish</strong>
+        <p>First publish — nothing to compare yet.</p>
+      </section>
+    </header>
+
+    <div class="layout">
+      <main class="content">
+        <h2>Trending topics</h2>
+        <div class="topics"><div class="card">
           <h3>PCOS renamed to PMOS</h3>
           <p>Major news and community threads focus on the new name Polyendocrine Metabolic Ovarian Syndrome, meant to reflect metabolism and hormones beyond the ovaries alone. People are asking what PMOS means in daily life and whether anything about their care should change.</p>
-          <div class="meta">22 posts
-            · <a href="https://www.reddit.com/r/PCOS/comments/1vi9y0q/pcos_is_now_pmos/">source</a> <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNYlpqV181Q3pReWdhY3lZNEZIRVR4elBhNVpKaUdnMkNURXdmODd5WldpUkhZQUZoWmIzY1hVeWVTTmtqVnRnbnZwRzdKQkFqN2s5TUliOXRJcDFJSDBxdENUU2ZiWC1MV0V3VkZXTGpnamt3dE9uVUd5aWF5OFUxMktn">source</a> <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQQnBhNFBBOVdyQTV1dUFZMTlsV1VDX0U0ZzIzMWpwSFpNNXRzR1U5N0h5UDdISzVRS1FHS1FqNkpMUExkQWx3UW4ybGQ5TktpTUVJUHlWd3NsQ29LSkdzYktHZzJjdDE5bzZ2ZHMzWWo2UERFMlhMQ2w0N1NUZENpMA">source</a>
+          <div class="meta">
+            <span class="post-count">22 posts</span>
+            <a class="source-chip" href="https://www.reddit.com/r/PCOS/comments/1vi9y0q/pcos_is_now_pmos/" title="r/PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/PCOS</span></a><a class="source-chip" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNYlpqV181Q3pReWdhY3lZNEZIRVR4elBhNVpKaUdnMkNURXdmODd5WldpUkhZQUZoWmIzY1hVeWVTTmtqVnRnbnZwRzdKQkFqN2s5TUliOXRJcDFJSDBxdENUU2ZiWC1MV0V3VkZXTGpnamt3dE9uVUd5aWF5OFUxMktn" title="Google News"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#1a73e8"/><path d="M4.5 5.5h11v1.4H4.5zm0 3.2h7.5v1.4H4.5zm0 3.2h11v1.4H4.5z" fill="#fff"/></svg><span>Google News</span></a><a class="source-chip" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQQnBhNFBBOVdyQTV1dUFZMTlsV1VDX0U0ZzIzMWpwSFpNNXRzR1U5N0h5UDdISzVRS1FHS1FqNkpMUExkQWx3UW4ybGQ5TktpTUVJUHlWd3NsQ29LSkdzYktHZzJjdDE5bzZ2ZHMzWWo2UERFMlhMQ2w0N1NUZENpMA" title="Google News"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#1a73e8"/><path d="M4.5 5.5h11v1.4H4.5zm0 3.2h7.5v1.4H4.5zm0 3.2h11v1.4H4.5z" fill="#fff"/></svg><span>Google News</span></a>
           </div>
         </div><div class="card">
           <h3>Letrozole for ovulation</h3>
           <p>Many people share medicated cycles with letrozole, including doses, trigger shots, and timing intercourse around ovulation. Common threads include headaches, temporary acne or facial hair flare-ups, cycles where ovulation still does not happen, and worry about ovarian size on ultrasound after back-to-back rounds.</p>
-          <div class="meta">11 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vglpje/letrozole_headache_management/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhzv7w/8_months_ttc_on_letrozole_and_nothing/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/">source</a>
+          <div class="meta">
+            <span class="post-count">11 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vglpje/letrozole_headache_management/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhzv7w/8_months_ttc_on_letrozole_and_nothing/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a>
           </div>
         </div><div class="card">
           <h3>Long fertility journeys and next steps</h3>
           <p>Posts describe years of trying, failed IUIs or IVF transfers, chemical pregnancies, and miscarriages, often with mixed feelings about when to move from timed intercourse to IUI or IVF. The emotional weight of repeated negatives and revisiting old positive test photos comes up often alongside questions about what to expect from clinic plans.</p>
-          <div class="meta">10 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vgwwzl/i_dont_even_know/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vgsdg8/nervous_about_fertility_treatment_next_steps/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vgy105/howwhen_did_you_decide_to_try_ivf/">source</a>
+          <div class="meta">
+            <span class="post-count">10 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgwwzl/i_dont_even_know/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgsdg8/nervous_about_fertility_treatment_next_steps/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgy105/howwhen_did_you_decide_to_try_ivf/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a>
           </div>
         </div><div class="card">
           <h3>Metformin: benefits and side effects</h3>
           <p>Community members discuss starting metformin for insulin resistance or cycle regulation, hoping it will restore ovulation while TTC. Many posts ask about nausea, low blood sugar episodes, appetite changes, food aversions, and whether it is okay to stop if cycles have not improved after months on the drug.</p>
-          <div class="meta">8 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vhoubv/anyone/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhcdcy/is_it_reasonable_to_stop_taking_metformin/">source</a> <a href="https://www.reddit.com/r/PCOS/comments/1vi8ozh/metformin_and_low_blood_sugar/">source</a>
+          <div class="meta">
+            <span class="post-count">8 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhoubv/anyone/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhcdcy/is_it_reasonable_to_stop_taking_metformin/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://www.reddit.com/r/PCOS/comments/1vi8ozh/metformin_and_low_blood_sugar/" title="r/PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/PCOS</span></a>
           </div>
         </div><div class="card">
           <h3>Inositol and supplement experiences</h3>
           <p>Myo-inositol and combined formulas are widely tried for cycle length and ovulation, but this week includes clear reports of cycles stretching to 50–60 days after starting supplements. A moderator note also warns that glowing social posts about certain brands are often paid promotion, not organic community feedback.</p>
-          <div class="meta">5 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vi459i/myo_inositol_and_d_chiro_inositol_made_my_cycle_worse/">source</a> <a href="https://www.reddit.com/r/PCOS/comments/1dy9toa/a_note_about_supplement_brands_you_may_see_on/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/">source</a>
+          <div class="meta">
+            <span class="post-count">5 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vi459i/myo_inositol_and_d_chiro_inositol_made_my_cycle_worse/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://www.reddit.com/r/PCOS/comments/1dy9toa/a_note_about_supplement_brands_you_may_see_on/" title="r/PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a>
           </div>
         </div><div class="card">
           <h3>Progesterone and inducing periods</h3>
           <p>People are confused about when to take progesterone alongside ovulation meds, especially with irregular PCOS cycles. Others describe progesterone withdrawal bleeds before IUI and uncertainty about what counts as cycle day one when bleeding is light or stops quickly.</p>
-          <div class="meta">4 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vgrch7/progesterone/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vgrou9/progesterone_to_induce_period/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/">source</a>
+          <div class="meta">
+            <span class="post-count">4 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgrch7/progesterone/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgrou9/progesterone_to_induce_period/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a>
           </div>
         </div><div class="card">
           <h3>Irregular cycles, anovulation, and tracking</h3>
           <p>Threads cover very long or unpredictable cycles, high AMH, and trouble confirming ovulation with strips or apps. Members ask which ovulation kits work with wide cycle ranges and whether others with lean or ovulatory PCOS still needed meds like metformin to conceive.</p>
-          <div class="meta">7 posts
-            · <a href="https://reddit.com/r/TTC_PCOS/comments/1vgwuh3/if_you_have_irregular_periods_and_dont_ovulate/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhxk6k/high_amh_long_cycles/">source</a> <a href="https://reddit.com/r/TTC_PCOS/comments/1vhcaqt/pcos_ovulation_kit_recommendation/">source</a>
+          <div class="meta">
+            <span class="post-count">7 posts</span>
+            <a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vgwuh3/if_you_have_irregular_periods_and_dont_ovulate/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhxk6k/high_amh_long_cycles/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a><a class="source-chip" href="https://reddit.com/r/TTC_PCOS/comments/1vhcaqt/pcos_ovulation_kit_recommendation/" title="r/TTC_PCOS"><svg class="source-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.3c.7.7 1.6 1.05 2.6 1.05s1.9-.35 2.6-1.05" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/TTC_PCOS</span></a>
           </div>
-        </div>
+        </div></div>
 
-  <h2>Top questions</h2>
-  <ul><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgwuh3/if_you_have_irregular_periods_and_dont_ovulate/">If you have irregular periods and don&#x27;t ovulate but still had a successful pregnancy, how did you get pregnant or get your period regular and ovulating again?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgsdg8/nervous_about_fertility_treatment_next_steps/">After medicated timed intercourse cycles with negatives, should my plan change before starting three IUIs, and what should I expect?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhzv7w/8_months_ttc_on_letrozole_and_nothing/">What are the next steps when you are ovulating on letrozole but still not getting pregnant after many months?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/">When should I start taking progesterone if I am on letrozole and my cycles are irregular from PCOS?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhoubv/anyone/">Has anyone been prescribed metformin for PCOS and had ovulation come back?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhcdcy/is_it_reasonable_to_stop_taking_metformin/">Is it reasonable to ask to stop metformin and use letrozole only if metformin has not regulated cycles after six months?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhgf6f/for_those_who_have_ovulatory_cycle_while_having/">For people who already ovulate each month with PCOS or PMOS, what medication or changes helped you get pregnant?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgy105/howwhen_did_you_decide_to_try_ivf/">How and when did you decide to move on to IVF after medicated cycles and losses?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vh4c00/did_letrozole_make_you_ovulate_earlier_if_you/">If you were already ovulating around mid-cycle, did letrozole make you ovulate earlier—and by how much?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgioke/help/">What tests did you have after recurrent miscarriages when trying to conceive, especially if PCOS was ruled out?</a></li></ul>
+        <h2>Top questions</h2>
+        <ul class="questions"><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgwuh3/if_you_have_irregular_periods_and_dont_ovulate/">If you have irregular periods and don&#x27;t ovulate but still had a successful pregnancy, how did you get pregnant or get your period regular and ovulating again?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgsdg8/nervous_about_fertility_treatment_next_steps/">After medicated timed intercourse cycles with negatives, should my plan change before starting three IUIs, and what should I expect?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhzv7w/8_months_ttc_on_letrozole_and_nothing/">What are the next steps when you are ovulating on letrozole but still not getting pregnant after many months?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhkfli/starting_letrozole/">When should I start taking progesterone if I am on letrozole and my cycles are irregular from PCOS?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhoubv/anyone/">Has anyone been prescribed metformin for PCOS and had ovulation come back?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhcdcy/is_it_reasonable_to_stop_taking_metformin/">Is it reasonable to ask to stop metformin and use letrozole only if metformin has not regulated cycles after six months?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vhgf6f/for_those_who_have_ovulatory_cycle_while_having/">For people who already ovulate each month with PCOS or PMOS, what medication or changes helped you get pregnant?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgy105/howwhen_did_you_decide_to_try_ivf/">How and when did you decide to move on to IVF after medicated cycles and losses?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vh4c00/did_letrozole_make_you_ovulate_earlier_if_you/">If you were already ovulating around mid-cycle, did letrozole make you ovulate earlier—and by how much?</a></li><li><a href="https://reddit.com/r/TTC_PCOS/comments/1vgioke/help/">What tests did you have after recurrent miscarriages when trying to conceive, especially if PCOS was ruled out?</a></li></ul>
 
-  <footer>
-    Sourced from public Reddit PCOS/PCOD/PMOS communities and Google News, summarized
-    by AI. <strong>This is not medical advice.</strong> Community discussion is
-    not a substitute for a qualified healthcare professional.
-  </footer>
+        <footer>
+          Sourced from public Reddit PCOS/PCOD/PMOS communities and Google News, summarized
+          by AI. <strong>This is not medical advice.</strong> Community discussion is
+          not a substitute for a qualified healthcare professional.
+        </footer>
+      </main>
+
+      <!-- TIMELINE_START -->
+<aside class="timeline" aria-label="Publish timeline">
+  <h2>Timeline</h2>
+  <ol>
+    <li class="active"><a href="index.html"><span class="dot" aria-hidden="true"></span><span class="label">Aug 08, 2026</span><span class="badge">Latest</span></a></li><li class=""><a href="archives/2026-08-01.html"><span class="dot" aria-hidden="true"></span><span class="label">Aug 01, 2026</span></a></li>
+  </ol>
+</aside>
+<!-- TIMELINE_END -->
+    </div>
+  </div>
 </body>
 </html>
